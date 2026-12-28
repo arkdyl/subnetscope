@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content=""width=device-width, initial-scale="1">
+        <title>subnetscope</title>
+        <link rel="stylesheet" href="style.css"
+    </head>
+    <body>
+        <main>
+            <h1>subnetscope</h1>
+            <form id="calc-form">
+                <label for="cidr-input">IPv4 / CIDR</label>
+                <input id="cidr-input" type="text" value="192.168.1.10/24" required>
+                <button type="submit">Calculate</button>
+            </form>
+            <selection id="result"></selection>
+        </main>
+        <script src="app.js"></script>
+    </body>
+</html>
