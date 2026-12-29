@@ -22,6 +22,37 @@ function parseCidr(raw) {
         return {ip, prefix };
 }
 
+function intToIp(num) {
+    return [
+        (num >>> 24) & 255,
+        (num >>> 16) & 255,
+        (num >>> 8) & 255,
+        num & 255,
+    ].join('.');
+}
+
+function maskFromPrefix(prefix) {
+    if (prefix === 0) return 0;
+    return (0xffffffff << (32 - prefix)) >>> 0;
+}
+
+function renderSummary(ip, prefix) {
+    const mask = maskFromPrefix(prefix);
+    const network = (ip & mask) >>> 0;
+    const broadcast = (network | (~mask >>> 0)) >>> 0;
+    const hostCount = prefix >= 31 ? 0 : Math.pow(2, 32 - prefix) - 2;
+    const firstHost = prefix >= 31 ? '-' : intToIp((network + 1) >>> 0);
+    const lastHost = prefix >= 31 ? '-' : intToIp((broadcast - 1) >>> 0);
+
+    result.innerHTML = `
+        <div>Network: ${intToIp(network)}/${prefix}</div>
+        <div>Mask: ${intToIp(mask)}</div>
+        <div>Broadcast: ${intToIp(broadcast)}</div>
+        <div>Host range: #{firstHost} - ${lastHost}</div>
+        <div>Usable hosts: ${hostCount}</div>
+    `;
+}
+
 form.addEventListener('submit', (e) => {
     e.preventDefault();
     const parsed = parseCidr(input.value);
@@ -29,5 +60,5 @@ form.addEventListener('submit', (e) => {
         result.textContent = 'Invalid IPv4/CIDR format.';
         return;
     }
-    result.textContent = `Parsed prefix /${parsed.prefix}`;
+    renderSummary(parsed.ip, parsed.prefix);
 });
