@@ -5,7 +5,7 @@ const hopLoss = document.getElementById('hop-loss');
 const hopList = document.getElementById('hop-list');
 const hopSummary = document.getElementById('hop-summary');
 const exportBtn = document.getElementById('export-btn');
-const importFile = document.getElementById('import-file')
+const importFile = document.getElementById('import-file');
 const STORAGE_KEY = 'subnetscope_topology_v1';
 
 function loadHops() {
@@ -43,6 +43,7 @@ function renderHops() {
         del.textContent = 'x';
         del.addEventListener('click', () => {
             hops.splice(idx, 1);
+            saveHops();
             renderHops();
         });
 
@@ -56,7 +57,6 @@ function renderHops() {
         : 'No hops added yet.';
 }
 
-saveHops();
 
 hopForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -65,7 +65,8 @@ hopForm.addEventListener('submit', (e) => {
         rtt: Number(hopRtt.value),
         loss: Number(hopLoss.value),
     });
-    hopName.balue = '';
+    hopName.value = '';
+    saveHops();
     renderHops();
 });
 

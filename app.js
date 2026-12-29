@@ -1,6 +1,8 @@
 const form = document.getElementById('calc-form');
 const input = document.getElementById('cidr-input');
 const result = document.getElementById('result');
+let lastIp = null;
+let lastPrefix = null;
 
 function parseCidr(raw) {
     const parts = raw.trim().split('/');
@@ -84,10 +86,8 @@ copyBtn.addEventListener('click', () => {
     const text = result.innerText.trim();
     if (!text) return;
     navigator.clipboard?.writeText(text);
-})
+});
 
-let lastIp = null;
-let lastPrefix = null;
 const subnetsBox = document.getElementById('subnets');
 
 function splitNetwork(ip, prefix, parts) {
