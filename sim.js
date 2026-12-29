@@ -4,7 +4,8 @@ const hopRtt = document.getElementById('hop-rtt');
 const hopLoss = document.getElementById('hop-loss');
 const hopList = document.getElementById('hop-list');
 const hopSummary = document.getElementById('hop-summary');
-
+const exportBtn = document.getElementById('export-btn');
+const importFile = document.getElementById('import-file')
 const STORAGE_KEY = 'subnetscope_topology_v1';
 
 function loadHops() {
@@ -69,3 +70,30 @@ hopForm.addEventListener('submit', (e) => {
 });
 
 renderHops();
+
+exportBtn.addEventListener('click', () => {
+    const payload = JSON.stringify({ version: 1, hops}, null, 2);
+    const blob = new Blob([payload], {type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'topology.json';
+    a.click();
+    URL.revokeObjectURL(url);
+});
+
+importFile.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data.hops)) return;
+        hops = data.hops.filter(
+            (h) => h && typeof h.name === 'string' && !Number.isNaN(Number(h.rtt))
+        );
+        saveHops();
+        renderHops();
+    } catch {
+        hopSummary.textContent = 'Invalid JSON file.';
+    }
+});
