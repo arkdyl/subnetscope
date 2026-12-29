@@ -28,6 +28,18 @@
                 <button type="button" data-parts="8">8</button>
             </div>
             <div id="subnets"></div>
+            <section class="panel">
+                <h2>Route hops</h2>
+                <p class="hint">Rough RTT check across hops (in ms) and packet loss (%).</p>
+                <form id="hop-form">
+                    <input id="hop-name" type="text" placeholder="host / router" required>
+                    <input id="hop-rtt" type="number" min="0" step="0.1" value="12" required>
+                    <input id="hop-loss" type="number" min="0" max="100" step="0.1" value="0" required>
+                    <button type="submit">Add hop</button>
+                </form>
+                <ul id="hop-list"></ul>
+                <div id="hop-summary"></div>
+            </section>
         </main>
         <script src="app.js"></script>
     </body>
