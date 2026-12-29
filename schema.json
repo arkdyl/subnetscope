@@ -1,0 +1,23 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "subnetscope topology",
+    "type": "object",
+    "required": ["version", "hops"],
+    "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "hops": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["name", "rtt", "loss"],
+                "properties": {
+                    "name": { "type": "string", "minLength": 1 },
+                    "rtt": { "type": "number", "minimum": 0 },
+                    "loss": { "type": "number", "minimum": 0, "maximum": 100 }
+                },
+                "additionalProperties": false
+            }
+        }
+    },
+    "additionalProperties": false
+}
