@@ -37,6 +37,8 @@ function maskFromPrefix(prefix) {
 }
 
 function renderSummary(ip, prefix) {
+    lastIp = ip;
+    lastPrefix = prefix;
     const mask = maskFromPrefix(prefix);
     const network = (ip & mask) >>> 0;
     const broadcast = (network | (~mask >>> 0)) >>> 0;
@@ -74,4 +76,51 @@ form.addEventListener('submit', (e) => {
         return;
     }
     renderSummary(parsed.ip, parsed.prefix);
+});
+
+const copyBtn = document.getElementById('copy-btn');
+
+copyBtn.addEventListener('click', () => {
+    const text = result.innerText.trim();
+    if (!text) return;
+    navigator.clipboard?.writeText(text);
+})
+
+let lastIp = null;
+let lastPrefix = null;
+const subnetsBox = document.getElementById('subnets');
+
+function splitNetwork(ip, prefix, parts) {
+    const extraBits = Math.log2(parts);
+    const newPrefix = prefix + extraBits;
+    if (newPrefix > 30) return null;
+
+    const mask = maskFromPrefix(prefix);
+    const baseNet = (ip & mask) >>> 0;
+    const blockSize = Math.pow(2, 32 - newPrefix);
+    const list = [];
+
+    for (let i = 0; i < parts; i++) {
+        const net = (baseNet + i * blockSize) >>> 0;
+        const broadcast = (net + blockSize - 1) >>> 0;
+        const first = intToIp((net + 1) >>> 0);
+        const last = intToIp((broadcast - 1) >>> 0);
+        list.push({ net: intToIp(net), newPrefix, first, last});
+    }
+    return list;
+}
+
+document.querySelectorAll('#split-controls button[data-parts]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        if (lastIp === null || lastPrefix === null) return;
+        const parts = Number(btn.dataset.parts);
+        const rows = splitNetwork(lastIp, lastPrefix, parts);
+        if (!rows) {
+            subnetsBox.textContent = 'Prefix too large to split.';
+            return;
+        }
+        subnetsBox.innerHTML = rows
+            .map((r) => `<div>${r.net}/${r.newPrefix} (${r.first} - ${r.last})</div>`)
+            .join('');
+    });
 });
