@@ -5,7 +5,24 @@ const hopLoss = document.getElementById('hop-loss');
 const hopList = document.getElementById('hop-list');
 const hopSummary = document.getElementById('hop-summary');
 
-let hops = [];
+const STORAGE_KEY = 'subnetscope_topology_v1';
+
+function loadHops() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const data = JSON.parse(raw);
+        return Array.isArray(data.hops) ? data.hops : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveHops() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, hops }));
+}
+
+let hops = loadHops();
 
 function renderHops() {
     hopList.innerHTML = '';
@@ -37,6 +54,8 @@ function renderHops() {
         ? `Total RTT: ${totalRtt.toFixed(1)} ms | Estimated path loss: ${lossPct}%`
         : 'No hops added yet.';
 }
+
+saveHops();
 
 hopForm.addEventListener('submit', (e) => {
     e.preventDefault();
