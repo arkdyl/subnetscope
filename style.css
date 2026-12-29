@@ -40,3 +40,9 @@ button {
     padding: 16px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+.bin {
+    margin-top: 8px;
+    color: #9aa4af;
+    font-size: 13px;
+}

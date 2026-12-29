@@ -53,6 +53,17 @@ function renderSummary(ip, prefix) {
     `;
 }
 
+function intToBinary(num) {
+    return [
+        (num >>> 24) & 255,
+        (num >>> 16) & 255,
+        (num >>> 8) & 255,
+        num & 255,
+    ]
+        .map((n) => n.toString(2).padStart(8, '0'))
+        .join('.');
+}
+
 form.addEventListener('submit', (e) => {
     e.preventDefault();
     const parsed = parseCidr(input.value);
