@@ -50,6 +50,8 @@ function renderSummary(ip, prefix) {
         <div>Broadcast: ${intToIp(broadcast)}</div>
         <div>Host range: ${firstHost} - ${lastHost}</div>
         <div>Usable hosts: ${hostCount}</div>
+        <div class="bin">IP bin: ${intToBinary(ip)}</div>
+        <div class="bin">Mask bin: ${intToBinary(mask)}</div>
     `;
 }
 
