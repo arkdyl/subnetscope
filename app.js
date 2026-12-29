@@ -6,7 +6,7 @@ function parseCidr(raw) {
     const parts = raw.trim().split('/');
     if (parts.length !== 2) return null;
 
-    const perfix = Number(parts[1]);
+    const prefix = Number(parts[1]);
     if (!Number.isInteger(prefix) || prefix < 0 || prefix > 32) return null;
 
     const octets = parts[0].split('.').map(Number);
@@ -48,7 +48,7 @@ function renderSummary(ip, prefix) {
         <div>Network: ${intToIp(network)}/${prefix}</div>
         <div>Mask: ${intToIp(mask)}</div>
         <div>Broadcast: ${intToIp(broadcast)}</div>
-        <div>Host range: #{firstHost} - ${lastHost}</div>
+        <div>Host range: ${firstHost} - ${lastHost}</div>
         <div>Usable hosts: ${hostCount}</div>
     `;
 }
